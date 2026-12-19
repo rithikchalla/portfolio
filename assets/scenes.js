@@ -2,7 +2,8 @@ import * as THREE from './vendor/three.module.min.js';
 
 const S = window.SITE;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const C = { paper: 0xf3ecdc, paper2: 0xfffdf6, ink: 0x14110f, lime: 0xc8ff2e, tomato: 0xff4a1c, blue: 0x3a46ff, pink: 0xffb8d4, deep: 0x141a5c, ice: 0xe6f6ff };
+// dark navy theme, one accent (matches style.css)
+const C = { bg: 0x0d1526, bg2: 0x111a2e, sky: 0x16223c, deep: 0x050a16, ink: 0x0b1120, line: 0x8392ab, text: 0xe6e9ef, accent: 0xc6f432, blue: 0x60a5fa, violet: 0xa78bfa, amber: 0xfbbf24, rose: 0xf472b6, teal: 0x5eead4, ice: 0xdbeafe };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const rand = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
@@ -92,7 +93,7 @@ const clock = new THREE.Clock();
 
   const cur = new Float32Array(shapes[0]), speed = new Float32Array(N).map(() => .03 + rand() * .07);
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(cur, 3));
-  const pal = [C.ink, C.ink, C.ink, C.blue, C.tomato].map((c) => new THREE.Color(c)), col = new Float32Array(N * 3);
+  const pal = [C.text, C.text, C.line, C.blue, C.accent].map((c) => new THREE.Color(c)), col = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { const c = pal[(rand() * pal.length) | 0]; col.set([c.r, c.g, c.b], i * 3); }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: .075, vertexColors: true, sizeAttenuation: true }));
@@ -135,17 +136,17 @@ const clock = new THREE.Clock();
 (function dive() {
   const canvas = document.getElementById('ice3d'); if (!canvas) return;
   const host = canvas.parentElement;
-  const st = stage({ host, canvas, bg: C.paper, fov: 45 }); if (!st) return;
+  const st = stage({ host, canvas, bg: C.sky, fov: 45 }); if (!st) return;
   const { scene, camera } = st;
-  scene.fog = new THREE.Fog(C.paper, 10, 30);
+  scene.fog = new THREE.Fog(C.sky, 10, 30);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8890c0, 1.5));
   const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(4, 8, 6); scene.add(sun);
 
   // water
   const wGeo = new THREE.PlaneGeometry(60, 60, 70, 70); wGeo.rotateX(-Math.PI / 2);
   const base = wGeo.attributes.position.array.slice();
-  scene.add(new THREE.Mesh(wGeo, new THREE.MeshBasicMaterial({ color: C.blue, transparent: true, opacity: .28, side: THREE.DoubleSide, depthWrite: false })));
-  scene.add(new THREE.Mesh(wGeo, new THREE.MeshBasicMaterial({ color: C.ink, wireframe: true, transparent: true, opacity: .18 })));
+  scene.add(new THREE.Mesh(wGeo, new THREE.MeshBasicMaterial({ color: C.blue, transparent: true, opacity: .14, side: THREE.DoubleSide, depthWrite: false })));
+  scene.add(new THREE.Mesh(wGeo, new THREE.MeshBasicMaterial({ color: C.line, wireframe: true, transparent: true, opacity: .14 })));
 
   // the iceberg
   const prof = [[0, 1.6], [.45, 1.25], [.8, .7], [1.05, .1], [1.6, -.6], [2.35, -1.9], [2.6, -3.1], [2.4, -4.4], [1.7, -5.5], [.6, -6.2], [0, -6.3]].map(([r, y]) => new THREE.Vector2(r, y));
@@ -157,15 +158,15 @@ const clock = new THREE.Clock();
     p.setXYZ(i, x * (1 + n / r * .9), y + n * .3, z * (1 + n / r * .9));
   }
   ig.computeVertexNormals();
-  const bergMat = new THREE.MeshLambertMaterial({ color: C.ice, flatShading: true, transparent: true, opacity: .42, depthWrite: false, side: THREE.DoubleSide });
-  const berg = new THREE.Mesh(ig, bergMat); edges(berg, C.ink, .5);
+  const bergMat = new THREE.MeshLambertMaterial({ color: C.ice, flatShading: true, transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide });
+  const berg = new THREE.Mesh(ig, bergMat); edges(berg, C.ice, .35);
   const bergG = new THREE.Group(); bergG.add(berg); scene.add(bergG);
 
   // one tier of glowing blocks per layer of my story (the finale step has no tier)
   const layers = S.dive.filter((d) => !d.finale);
   const ys = [2.5, -.8, -2.0, -3.15, -4.25, -5.35];
-  const cols = [C.lime, C.lime, C.tomato, C.blue, C.pink, C.paper];
-  const linkMat = new THREE.LineBasicMaterial({ color: C.ink, transparent: true, opacity: .55 });
+  const cols = [C.accent, C.accent, C.teal, C.blue, C.violet, C.text];
+  const linkMat = new THREE.LineBasicMaterial({ color: C.line, transparent: true, opacity: .35 });
   const tiers = layers.map((d, ti) => {
     const n = Math.max(1, d.items.length), items = [], rad = n === 1 ? 0 : [0, .75, 1.05, 1.3, 1.25, 1.1][ti] || 1;
     for (let i = 0; i < n; i++) {
@@ -177,7 +178,7 @@ const clock = new THREE.Clock();
     }
     // sonar ring that pulses out from the active tier
     const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 64 }, (_, k) => new THREE.Vector3(Math.cos(k / 64 * 6.283), 0, Math.sin(k / 64 * 6.283)))),
-      new THREE.LineBasicMaterial({ color: cols[ti % cols.length] === C.paper ? C.lime : cols[ti % cols.length], transparent: true, opacity: 0 }));
+      new THREE.LineBasicMaterial({ color: cols[ti % cols.length] === C.text ? C.accent : cols[ti % cols.length], transparent: true, opacity: 0 }));
     ring.position.y = ys[ti] ?? -5; bergG.add(ring);
     return { items, d, ring };
   });
@@ -195,7 +196,7 @@ const clock = new THREE.Clock();
   const BN = 300, bp = new Float32Array(BN * 3), bv = new Float32Array(BN);
   for (let i = 0; i < BN; i++) { bp.set([(rand() - .5) * 16, -rand() * 9, (rand() - .5) * 10], i * 3); bv[i] = .012 + (i % 5) * .003; }
   const bGeo = new THREE.BufferGeometry(); bGeo.setAttribute('position', new THREE.BufferAttribute(bp, 3));
-  scene.add(new THREE.Points(bGeo, new THREE.PointsMaterial({ color: 0xffffff, size: .07, transparent: true, opacity: .85 })));
+  scene.add(new THREE.Points(bGeo, new THREE.PointsMaterial({ color: 0xdbeafe, size: .04, transparent: true, opacity: .55 })));
   const ripples = [0, 1, 2].map(() => { const r = new THREE.Mesh(new THREE.RingGeometry(.92, 1, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide })); r.rotation.x = -Math.PI / 2; r.position.y = .02; scene.add(r); return r; });
   let splashT = -10;
   const flash = document.getElementById('dive-flash');
@@ -206,7 +207,7 @@ const clock = new THREE.Clock();
     for (let i = 0; i < BN; i += 2) { bp[i * 3] = camera.position.x + (rand() - .5) * 6; bp[i * 3 + 1] = -.3 - rand() * 2.5; bp[i * 3 + 2] = (rand() - .5) * 6 + 1; bv[i] = .03 + rand() * .05; }
   }
 
-  const sky = new THREE.Color(C.paper), deep = new THREE.Color(C.deep), tmp = new THREE.Color();
+  const sky = new THREE.Color(C.sky), deep = new THREE.Color(C.deep), tmp = new THREE.Color();
   const camPos = new THREE.Vector3(1.2, 3.4, 8.8), look = new THREE.Vector3(0, 2.4, 0), wantPos = new THREE.Vector3(), wantLook = new THREE.Vector3();
   let wasUnder = false;
   st.tick = (t) => {
@@ -255,39 +256,39 @@ const clock = new THREE.Clock();
    ===================================================================== */
 (function agent() {
   const host = document.getElementById('agent3d'); if (!host) return;
-  const st = stage({ host, bg: C.deep, fov: 42 }); if (!st) return;
+  const st = stage({ host, bg: C.bg, fov: 42 }); if (!st) return;
   const { scene, camera } = st;
   camera.position.set(0, 3.2, 8.6); camera.lookAt(0, 0, 0);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x404880, 1.8));
   const dl = new THREE.DirectionalLight(0xffffff, 1.4); dl.position.set(3, 6, 5); scene.add(dl);
 
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: C.lime, flatShading: true }));
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: C.accent, flatShading: true }));
   edges(core, C.ink); scene.add(core);
-  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.45, 1), new THREE.MeshBasicMaterial({ color: C.paper, wireframe: true, transparent: true, opacity: .15 }));
+  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.45, 1), new THREE.MeshBasicMaterial({ color: C.text, wireframe: true, transparent: true, opacity: .1 }));
   scene.add(shell);
   const coreLabel = label(st, 'AGENT', 'agent-core'); coreLabel.pos.set(0, 1.6, 0);
 
   const orbit = new THREE.Group(); scene.add(orbit);
-  const R = 3.3, ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 121 }, (_, i) => new THREE.Vector3(Math.cos(i / 120 * 6.283) * R, 0, Math.sin(i / 120 * 6.283) * R))), new THREE.LineDashedMaterial({ color: C.paper, dashSize: .15, gapSize: .12, transparent: true, opacity: .45 }));
+  const R = 3.3, ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 121 }, (_, i) => new THREE.Vector3(Math.cos(i / 120 * 6.283) * R, 0, Math.sin(i / 120 * 6.283) * R))), new THREE.LineDashedMaterial({ color: C.line, dashSize: .15, gapSize: .12, transparent: true, opacity: .4 }));
   ring.computeLineDistances(); orbit.add(ring);
   const geos = [new THREE.OctahedronGeometry(.42), new THREE.BoxGeometry(.6, .6, .6), new THREE.TetrahedronGeometry(.5), new THREE.DodecahedronGeometry(.42), new THREE.CylinderGeometry(.35, .35, .55, 6), new THREE.TorusGeometry(.3, .12, 6, 12)];
-  const cols = [C.pink, C.paper, C.blue, 0x7fd3ff, C.tomato, C.lime];
+  const cols = [C.rose, C.text, C.blue, C.teal, C.violet, C.amber];
   const tools = S.tools.map((name, i) => {
     const a = i / S.tools.length * Math.PI * 2;
     const m = new THREE.Mesh(geos[i % geos.length], new THREE.MeshLambertMaterial({ color: cols[i % cols.length], flatShading: true }));
     m.position.set(Math.cos(a) * R, Math.sin(a * 2) * .3, Math.sin(a) * R); edges(m, C.ink); orbit.add(m);
     const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), m.position.clone()]);
-    const line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: C.paper, transparent: true, opacity: .2 })); orbit.add(line);
+    const line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: C.line, transparent: true, opacity: .2 })); orbit.add(line);
     const l = label(st, name); l.obj = m; l.pos.set(0, .7, 0);
     return { name, m, line, l, heat: 0, base: cols[i % cols.length] };
   });
   // a pulse that travels along the active edge
-  const pulse = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 12), new THREE.MeshBasicMaterial({ color: C.lime })); pulse.visible = false; orbit.add(pulse);
+  const pulse = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 12), new THREE.MeshBasicMaterial({ color: C.accent })); pulse.visible = false; orbit.add(pulse);
   let active = null, dir = 1, pt = 0, think = 0, celebrate = 0;
   addEventListener('agent:tool', (e) => {
     const tl = tools.find((x) => x.name === e.detail.tool); if (!tl) return;
     active = tl; dir = e.detail.phase === 'call' ? 1 : -1; pt = 0; pulse.visible = true;
-    pulse.material.color.set(dir > 0 ? C.lime : C.tomato);
+    pulse.material.color.set(dir > 0 ? C.accent : C.amber);
   });
   addEventListener('agent:think', () => (think = 1));
   addEventListener('agent:reset', () => { active = null; pulse.visible = false; });
@@ -297,11 +298,11 @@ const clock = new THREE.Clock();
   const SN = 400, sp = new Float32Array(SN * 3);
   for (let i = 0; i < SN; i++) { const r = 6 + rand() * 10, th = rand() * 6.28, ph = Math.acos(2 * rand() - 1); sp.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)], i * 3); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  const specks = new THREE.Points(sg, new THREE.PointsMaterial({ color: C.paper, size: .05, transparent: true, opacity: .6 })); scene.add(specks);
+  const specks = new THREE.Points(sg, new THREE.PointsMaterial({ color: C.line, size: .045, transparent: true, opacity: .5 })); scene.add(specks);
 
   let mx = 0, my = 0;
   host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
-  const hot = new THREE.Color(C.tomato), tmp = new THREE.Color();
+  const hot = new THREE.Color(C.accent), tmp = new THREE.Color();
   st.tick = (t) => {
     orbit.rotation.y = reduce ? 0 : t * .12;
     core.rotation.x += .004 + think * .05; core.rotation.y += .006 + think * .07; think *= .97;
@@ -312,7 +313,7 @@ const clock = new THREE.Clock();
       const on = tl === active; tl.heat += ((on ? 1 : 0) - tl.heat) * .08;
       tl.m.material.color.copy(tmp.set(tl.base).lerp(hot, tl.heat));
       tl.m.scale.setScalar(1 + tl.heat * .5 + celebrate * .3); tl.m.rotation.x += .01 + tl.heat * .06; tl.m.rotation.y += .013;
-      tl.line.material.opacity = .2 + tl.heat * .8; tl.line.material.color.set(on ? C.lime : C.paper);
+      tl.line.material.opacity = .2 + tl.heat * .8; tl.line.material.color.set(on ? C.accent : C.line);
       tl.l.el.classList.toggle('hot', tl.heat > .5);
     });
     if (active && pulse.visible) {
@@ -329,20 +330,20 @@ const clock = new THREE.Clock();
    ===================================================================== */
 (function skills() {
   const host = document.getElementById('skills3d'); if (!host) return;
-  const st = stage({ host, bg: C.paper2, fov: 40 }); if (!st) return;
+  const st = stage({ host, bg: C.bg, fov: 40 }); if (!st) return;
   const { scene, camera } = st;
   camera.position.set(0, 1.6, 12.6); camera.lookAt(0, 0, 0);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x999999, 1.8));
   const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(3, 5, 6); scene.add(dl);
-  const CAT = { 'AI & LLM': C.tomato, 'Data Engineering': C.lime, 'Cloud & DevOps': 0x7fd3ff, 'Languages & Frameworks': C.pink, 'BI': 0xc9b8ff };
+  const CAT = { 'AI & ML': C.accent, 'MLOps & LLMOps': C.amber, 'Data Engineering': C.blue, 'Cloud & DevOps': C.violet, 'Languages & Frameworks': C.rose, 'Finance & BI': C.teal };
   const g = new THREE.Group(); scene.add(g);
 
   // companies: a ring of boxes in the middle
   const orgKeys = Object.keys(S.orgs), orgs = {};
   orgKeys.forEach((k, i) => {
     const a = i / orgKeys.length * Math.PI * 2;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(.42, .42, .42), new THREE.MeshLambertMaterial({ color: C.ink, flatShading: true, emissive: C.lime, emissiveIntensity: 0 }));
-    m.position.set(Math.cos(a) * 2.0, (i % 2 ? .35 : -.35), Math.sin(a) * 2.0); edges(m, C.lime, .8); g.add(m);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(.42, .42, .42), new THREE.MeshLambertMaterial({ color: 0x24324d, flatShading: true, emissive: C.accent, emissiveIntensity: 0 }));
+    m.position.set(Math.cos(a) * 2.0, (i % 2 ? .35 : -.35), Math.sin(a) * 2.0); edges(m, C.line, .6); g.add(m);
     const l = label(st, S.orgs[k].name, 'org'); l.obj = m; l.pos.set(0, .46, 0);
     orgs[k] = { m, l };
   });
@@ -352,12 +353,12 @@ const clock = new THREE.Clock();
   order.forEach((i, k) => {
     const y = 1 - 2 * (k + .5) / n, r = Math.sqrt(1 - y * y), th = k * 2.39996, R = 4.5;
     const pos = new THREE.Vector3(Math.cos(th) * r * R, y * R * .82, Math.sin(th) * r * R);
-    const m = new THREE.Mesh(new THREE.OctahedronGeometry(.14), new THREE.MeshLambertMaterial({ color: CAT[sk[i].cat] || C.lime, flatShading: true }));
+    const m = new THREE.Mesh(new THREE.OctahedronGeometry(.14), new THREE.MeshLambertMaterial({ color: CAT[sk[i].cat] || C.accent, flatShading: true }));
     m.position.copy(pos); edges(m, C.ink); g.add(m);
     const l = label(st, sk[i].name, 'sk' + (sk[i].r.length ? '' : ' tool')); l.obj = m; l.pos.set(0, .26, 0);
     l.el.addEventListener('click', () => dispatchEvent(new CustomEvent('skill:pick', { detail: { i } })));
     const used = [...new Set(sk[i].r.map((x) => x[0]))];
-    const ls = used.map((o) => { const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pos, orgs[o].m.position]), new THREE.LineBasicMaterial({ color: C.ink, transparent: true, opacity: .12 })); g.add(ln); return { ln, o }; });
+    const ls = used.map((o) => { const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pos, orgs[o].m.position]), new THREE.LineBasicMaterial({ color: C.line, transparent: true, opacity: .12 })); g.add(ln); return { ln, o }; });
     nodes[i] = { m, l, pos, used, ls };
   });
 
@@ -380,7 +381,7 @@ const clock = new THREE.Clock();
     nodes.forEach((nd, i) => {
       const on = i === sel;
       nd.m.scale.setScalar(nd.m.scale.x + ((on ? 2.2 : 1) - nd.m.scale.x) * .12); nd.m.rotation.y += on ? .05 : .01;
-      nd.ls.forEach(({ ln }) => { ln.material.opacity += ((on ? 1 : sel >= 0 ? .05 : .12) - ln.material.opacity) * .1; ln.material.color.set(on ? C.tomato : C.ink); });
+      nd.ls.forEach(({ ln }) => { ln.material.opacity += ((on ? 1 : sel >= 0 ? .05 : .12) - ln.material.opacity) * .1; ln.material.color.set(on ? C.accent : C.line); });
       nd.l.el.classList.toggle('hot', on);
       // fade labels on the far side of the sphere
       nd.m.getWorldPosition(v3); const depth = clamp((v3.z + 4.5) / 9, 0, 1);

@@ -9,7 +9,7 @@ window.SITE = {
   resumeUrl: "", // e.g. "assets/Rithik_Reddy_Challa_Resume.pdf"; a "résumé" button appears when set
   openTo: "AI Data Engineer · AI Engineer · Forward Deployed Engineer",
 
-  roles: ["multi-agent text-to-SQL", "RAG with cited answers", "LLM evals & guardrails", "self-healing pipeline agents", "TB-scale GCP platforms"],
+  roles: ["AI-enabled finance workflows", "multi-agent text-to-SQL", "RAG on Vertex AI", "demand forecasting models", "MLOps / LLMOps pipelines"],
   // Hero 3D: the same points re-shape into each of these, with a line about me.
   shapes: [
     { name: "WAREHOUSE", line: "I've modelled them at Wayfair, Optum and CVS" },
@@ -22,9 +22,9 @@ window.SITE = {
   // Hero stat tiles (count-up)
   stats: [
     { n: 120, suffix: "+", label: "tables migrated Azure → GCP at 99% accuracy" },
-    { n: 50, prefix: "~", label: "analysts, VPs & SVPs use my text-to-SQL agent" },
-    { n: 600, suffix: " TB", label: "of dead data archived · $130K/yr saved" },
-    { n: 98, suffix: "%", label: "extraction accuracy, RAG contract parser" }
+    { n: 50, prefix: "~", label: "analysts, VPs and SVPs use my text-to-SQL agents" },
+    { n: 98, suffix: "%", label: "extraction accuracy, RAG contract app on Vertex AI" },
+    { n: 130, prefix: "$", suffix: "K", label: "saved per year by archiving 600 TB of unused data" }
   ],
 
   cert: {
@@ -39,13 +39,14 @@ window.SITE = {
     { strata: "THE TITLE", kicker: "above the waterline", title: "This is what my title says.",
       text: "Data & AI Engineer at CVS Health. Accurate, but it's the 10% you can see. Dive with me.",
       items: [] },
-    { strata: "PRODUCTION AI", kicker: "−12 m", title: "I build AI that executives use every day.",
-      text: "Not prototypes. Systems analysts, VPs and SVPs open every morning.",
+    { strata: "PRODUCTION AI", kicker: "−12 m", title: "I build AI the business runs on every week.",
+      text: "Not prototypes. Systems Finance, analysts and executives open every week.",
       big: { n: 70, pre: "−", suf: "%", label: "investigation time" },
       items: [
+        { k: "1 day→min", s: "weekly accrual prep", v: "My AI accrual tracker covers tens of millions in weekly accruals across 15 payers and 20 lines of business, and explains every unusual variance" },
         { k: "−70%", s: "investigation time", v: "My multi-agent text-to-SQL system (Google ADK) is used by ~50 people, VPs and SVPs included" },
-        { k: "98%", s: "RAG accuracy", v: "My RAG contract-intelligence pipeline extracts terms with a citation on every answer" },
-        { k: "evals", s: "regressions caught", v: "I score production agents for accuracy and groundedness against labeled test sets before any prompt or model change ships" }
+        { k: "98%", s: "RAG accuracy", v: "My RAG contract-intelligence app on Vertex AI extracts terms with a citation on every answer" },
+        { k: "SARIMA", s: "demand forecasting", v: "My prescription-volume forecasting model (SARIMA, Prophet, Holt-Winters) gives Finance a category-level outlook for cough, cold and flu season" }
       ] },
     { strata: "AGENTS", kicker: "−30 m", title: "My agents fix things before anyone wakes up.",
       text: "On Palantir AIP they triage failures, diagnose root causes and rerun safe fixes behind guardrails.",
@@ -56,14 +57,14 @@ window.SITE = {
         { k: "days→hrs", s: "scenario analysis", v: "My AIP scenario-modeling assistant queries the data, runs simulations and compares outcomes" },
         { k: "~100M", s: "records, geospatial AI", v: "Patient records behind my AI analyst agent; it answers access questions with PDF briefs, charts and maps" }
       ] },
-    { strata: "PLATFORMS", kicker: "−55 m", title: "I build the ground the AI stands on.",
-      text: "TB-scale platforms that other teams trust and reuse.",
+    { strata: "PLATFORMS & MLOPS", kicker: "−55 m", title: "I build the ground the AI stands on.",
+      text: "TB-scale platforms and the MLOps/LLMOps that keep models honest in production.",
       big: { n: 120, suf: "+", label: "tables migrated at 99% accuracy" },
       items: [
         { k: "120+", s: "tables → GCP", v: "Tables I migrated Azure → GCP, some with billions of rows, at 99% accuracy, on a platform I built from scratch" },
         { k: "every row", s: "validated on Dataproc", v: "My TB-scale Spark validation framework hashes and compares every row and column; reused across teams" },
         { k: "~60", s: "engineers on my DQ framework", v: "Engineers across 6–7 teams use my data quality & drift framework; it also guards executive finance reporting" },
-        { k: "SFTP", s: "event-driven payments check", v: "My event-driven pipeline flags under/overpayments and protects a high-dollar revenue stream" }
+        { k: "MLOps", s: "Vertex AI · Kubeflow · MLflow", v: "I own MLOps/LLMOps: model and prompt registry, CI/CD with evaluation gates, Vertex AI endpoints and drift, latency, cost and groundedness monitoring" }
       ] },
     { strata: "COST & SPEED", kicker: "−75 m", title: "I make it cheaper and faster, and I measure it.",
       text: "Every optimisation comes with a number.",
@@ -84,7 +85,7 @@ window.SITE = {
       ] },
     { finale: true, kicker: "the whole iceberg", title: "That's what's under my title.",
       text: "Next: where I did it, one commit at a time.",
-      chips: ["5+ years", "4 companies", "2 industries", "~50 exec users", "$130K/yr saved", "Google Cloud certified"],
+      chips: ["5+ years", "4 companies", "Tens of millions in weekly accruals", "~50 exec users", "$130K/yr saved", "Google Cloud certified"],
       items: [] }
   ],
 
@@ -92,21 +93,25 @@ window.SITE = {
   experience: [
     { org: "CVS Health", role: "Data Engineer", when: "Sep 2024 – Present", where: "Woonsocket, RI", head: true,
       groups: [
-        { name: "AI & LLM systems", bullets: [
-          "Architected a multi-agent text-to-SQL and root-cause analysis system on Google ADK and GCP, with tool-calling agents that generate, run and explain SQL; serves ~50 users including VPs and SVPs with audience-tailored briefs, cutting investigation cycles by 70%",
-          "Built a RAG pipeline for contract intelligence (chunking, embeddings, retrieval, structured extraction) with citations on every answer, reaching 98% extraction accuracy and eliminating manual reimbursement errors",
-          "Established LLM evaluation for production agents, scoring accuracy and groundedness against labeled test sets to catch regressions before prompt or model changes ship",
-          "Shipped an AI production-support agent on Palantir AIP that triages pipeline and data quality failures, diagnoses root causes and auto-reruns safe failures behind guardrails, cutting debug time by 50% and after-hours on-call calls by 70%",
-          "Built an AI scenario-modeling assistant on Palantir AIP that interprets user questions, queries the relevant data, runs simulation functions and compares outcomes, cutting scenario analysis from days to hours",
-          "Developed an AI analyst agent over a geospatial pipeline spanning ~100M patient records that answers healthcare-access questions and auto-generates PDF briefs, charts and maps" ] },
+        { name: "Finance AI & analytics", bullets: [
+          "Built an AI-enabled accrual tracker covering tens of millions in weekly accruals across 15 payers and 20 lines of business for balance sheet and P&L booking; an AI layer flags unusual movements and explains each variance, cutting Monday-morning accrual prep from ~1 day to minutes for Finance and Accounting",
+          "Built a prescription (script) volume forecasting model by therapeutic category (cough, cold, flu and more) using SARIMA, Prophet and Holt-Winters exponential smoothing, backtested against prior seasons, giving Finance a category-level demand outlook for seasonal planning",
+          "Designed an event-driven reconciliation pipeline that matches SFTP partner files (PDF, CSV, Excel) against internal data and flags under/overpayments with AI suggestions, protecting a high-dollar revenue stream",
+          "Built a RAG contract-intelligence application on Vertex AI (chunking, embeddings, retrieval, structured extraction) with citations on every answer, reaching 98% extraction accuracy and eliminating manual reimbursement errors",
+          "Built an AI scenario-modeling assistant on Palantir AIP that queries data, runs simulation functions and compares outcomes, cutting scenario analysis from days to hours",
+          "Partnered with Finance from requirements to delivery, shipping semantic layers and AI tools now used in executive financial reporting" ] },
+        { name: "Generative AI, agents & LLMOps", bullets: [
+          "Architected a multi-agent text-to-SQL and root-cause analysis system on Google ADK and GCP; tool-calling agents generate, run and explain SQL, with prompt and context engineering that tailors briefs by audience; serves ~50 users including VPs and SVPs, cutting investigation cycles by 70%",
+          "Owned MLOps/LLMOps for production AI: versioned models and prompts in Vertex AI Model Registry and MLflow, CI/CD with automated evaluation gates, serving on Vertex AI endpoints, GKE and Cloud Run, and monitoring of drift, latency, token cost and groundedness with alerting",
+          "Supported MLOps for a machine learning project, building and maintaining Kubeflow / Vertex AI Pipelines for feature engineering and model training, orchestrated with Airflow",
+          "Shipped an AI production-support agent on Palantir AIP that triages pipeline and data quality failures, diagnoses root causes and auto-reruns safe fixes behind guardrails, cutting debug time by 50% and after-hours on-call calls by 70%",
+          "Developed a geospatial AI analyst agent over ~100M patient records that answers healthcare-access questions with auto-generated PDF briefs, charts and maps" ] },
         { name: "Data platform & engineering", bullets: [
           "Led the Azure-to-GCP migration of the team's application: 120+ tables, several with billions of rows, at 99% source-to-target accuracy; stood up the GCP platform from scratch (Composer, Pub/Sub, GKE, GCS, BigQuery)",
           "Engineered a TB-scale validation framework in Spark on Dataproc that hashes and compares every row and column between source and target; now reused across multiple teams",
-          "Designed a cross-platform data quality and drift framework (Snowflake, BigQuery, Foundry, Cloud SQL) with a React UI, adopted as the standard across 6–7 teams (~60 engineers) and embedded in executive finance reporting",
-          "Automated an event-driven pipeline that ingests partner files (PDF, CSV, Excel) from SFTP, joins them with internal data and flags under/overpayments with AI-generated suggestions",
-          "Cut platform costs by archiving 600 TB of unused data ($130K/year), moving Foundry PySpark pipelines to Apache Iceberg incremental loads (50% less compute) and tuning Spark partitioning (40% faster runtime)",
-          "Partnered with finance and business stakeholders from requirements through delivery, shipping semantic layers and AI tools now used in executive reporting" ] }
-      ], tags: ["Google ADK", "Palantir AIP", "RAG", "LLM evals", "Guardrails", "Foundry", "GCP", "Dataproc", "BigQuery", "Iceberg", "Spark", "Snowflake", "React"] },
+          "Designed a data quality and drift monitoring framework (Snowflake, BigQuery, Foundry, Cloud SQL) with a React UI, adopted by 6–7 teams (~60 engineers) and embedded in executive finance reporting",
+          "Cut platform costs by archiving 600 TB of unused data ($130K/year), moving Foundry PySpark pipelines to Apache Iceberg incremental loads (50% less compute) and tuning Spark partitioning (40% faster runtime)" ] }
+      ], tags: ["Vertex AI", "Kubeflow", "MLflow", "Google ADK", "Palantir AIP", "Foundry", "RAG", "SARIMA / Prophet", "BigQuery", "Dataproc", "Spark", "Iceberg", "Snowflake", "React"] },
     { org: "Apex Systems", role: "Data Engineer · client: CVS Health", when: "Apr 2024 – Sep 2024", where: "Woonsocket, RI",
       groups: [{ bullets: [
         "Developed Palantir Foundry pipelines integrating multi-source datasets, cutting data processing time by 30%",
@@ -193,25 +198,31 @@ window.SITE = {
     Optum: { name: "Optum (UHG)", when: "2019–2021" },
     GitHub: { name: "GitHub", when: "public" }
   },
-  featuredSkills: ["Google ADK · multi-agent", "Palantir AIP", "RAG · embeddings · retrieval", "LLM evaluation", "Apache Spark · PySpark", "Apache Iceberg", "BigQuery", "Snowflake"],
-  categories: ["AI & LLM", "Data Engineering", "Cloud & DevOps", "Languages & Frameworks", "BI"],
+  featuredSkills: ["Vertex AI", "Time-series forecasting", "MLOps / LLMOps", "Google ADK · multi-agent", "Palantir AIP", "RAG · embeddings · retrieval", "Accrual & variance analysis", "Apache Spark · PySpark", "Apache Iceberg", "BigQuery"],
+  categories: ["AI & ML", "MLOps & LLMOps", "Data Engineering", "Cloud & DevOps", "Languages & Frameworks", "Finance & BI"],
   skills: [
-    { name: "Google ADK · multi-agent", cat: "AI & LLM", r: [["CVS", "Multi-agent text-to-SQL + root-cause analysis; tool-calling agents generate, run and explain SQL for ~50 users incl. VPs & SVPs", "−70% investigation time"]] },
-    { name: "Palantir AIP", cat: "AI & LLM", r: [["CVS", "Production-support agent that triages failures, diagnoses root causes and auto-reruns safe fixes", "−50% debug · −70% on-call"], ["CVS", "Scenario-modeling assistant that queries data, runs simulation functions and compares outcomes", "days → hours"]] },
-    { name: "RAG · embeddings · retrieval", cat: "AI & LLM", r: [["CVS", "Contract-intelligence pipeline: chunking, embeddings, retrieval, structured extraction, citations on every answer", "98% extraction accuracy"]] },
-    { name: "LLM evaluation", cat: "AI & LLM", r: [["CVS", "Scores production agents for accuracy and groundedness against labeled test sets", "regressions caught before ship"]] },
-    { name: "Guardrails", cat: "AI & LLM", r: [["CVS", "Safe-fix guardrails on the AIP production-support agent before any auto-rerun", "−70% after-hours calls"]] },
-    { name: "Text-to-SQL", cat: "AI & LLM", r: [["CVS", "Agents that generate, run and explain SQL, with audience-tailored briefs", "~50 users"]] },
-    { name: "Tool calling", cat: "AI & LLM", r: [["CVS", "Tool-calling agents across SQL, RCA, simulation and pipeline tools", "in production"], ["GitHub", "Coding agent in Go with OpenAI-compatible tool calling", "public repo"]] },
-    { name: "LLM applications · agents", cat: "AI & LLM", r: [["CVS", "AI analyst agent over a geospatial pipeline that writes PDF briefs, charts and maps", "~100M patient records"], ["GitHub", "Claude Code-style coding agent in Go", "public repo"]] },
-    { name: "LangChain", cat: "AI & LLM", r: [] },
-    { name: "Prompt engineering", cat: "AI & LLM", r: [] },
+    { name: "Vertex AI", cat: "AI & ML", r: [["CVS", "RAG contract-intelligence app with citations on every answer", "98% extraction accuracy"], ["CVS", "Model Registry, Pipelines and endpoints for production models", "MLOps end to end"]] },
+    { name: "Time-series forecasting", cat: "AI & ML", r: [["CVS", "Prescription-volume forecasts by category using SARIMA, Prophet and Holt-Winters, backtested on prior seasons", "category-level demand outlook"]] },
+    { name: "Google ADK · multi-agent", cat: "AI & ML", r: [["CVS", "Multi-agent text-to-SQL + root-cause analysis; tool-calling agents generate, run and explain SQL for ~50 users incl. VPs & SVPs", "−70% investigation time"]] },
+    { name: "Palantir AIP", cat: "AI & ML", r: [["CVS", "Production-support agent that triages failures, diagnoses root causes and auto-reruns safe fixes", "−50% debug · −70% on-call"], ["CVS", "Scenario-modeling assistant that queries data, runs simulation functions and compares outcomes", "days → hours"]] },
+    { name: "RAG · embeddings · retrieval", cat: "AI & ML", r: [["CVS", "Contract-intelligence pipeline: chunking, embeddings, retrieval, structured extraction, citations on every answer", "98% extraction accuracy"]] },
+    { name: "LLM evaluation", cat: "MLOps & LLMOps", r: [["CVS", "Scores production agents for accuracy and groundedness against labeled test sets", "regressions caught before ship"]] },
+    { name: "Guardrails", cat: "MLOps & LLMOps", r: [["CVS", "Safe-fix guardrails on the AIP production-support agent before any auto-rerun", "−70% after-hours calls"]] },
+    { name: "Text-to-SQL", cat: "AI & ML", r: [["CVS", "Agents that generate, run and explain SQL, with audience-tailored briefs", "~50 users"]] },
+    { name: "Tool calling", cat: "AI & ML", r: [["CVS", "Tool-calling agents across SQL, RCA, simulation and pipeline tools", "in production"], ["GitHub", "Coding agent in Go with OpenAI-compatible tool calling", "public repo"]] },
+    { name: "LLM applications · agents", cat: "AI & ML", r: [["CVS", "AI analyst agent over a geospatial pipeline that writes PDF briefs, charts and maps", "~100M patient records"], ["GitHub", "Claude Code-style coding agent in Go", "public repo"]] },
+    { name: "LangChain", cat: "AI & ML", r: [] },
+    { name: "MLOps / LLMOps", cat: "MLOps & LLMOps", r: [["CVS", "Model and prompt versioning, CI/CD with automated evaluation gates, deployment and monitoring with alerting", "regressions caught before release"]] },
+    { name: "Kubeflow · Vertex AI Pipelines", cat: "MLOps & LLMOps", r: [["CVS", "Feature engineering and model-training pipelines for an ML project, orchestrated with Airflow", "repeatable retraining"]] },
+    { name: "MLflow · model registry", cat: "MLOps & LLMOps", r: [["CVS", "Versioned models and prompts in Vertex AI Model Registry and MLflow", "controlled change"]] },
+    { name: "Model monitoring", cat: "MLOps & LLMOps", r: [["CVS", "Drift, latency, token cost and groundedness monitoring with alerting", "issues caught in production"]] },
+    { name: "Prompt engineering", cat: "AI & ML", r: [] },
     { name: "Palantir Foundry · Ontology", cat: "Data Engineering", r: [["CVS", "Moved Foundry PySpark pipelines to Apache Iceberg incremental loads", "50% less compute"], ["Apex", "Foundry pipelines integrating multi-source datasets", "−30% processing time"], ["Apex", "Centralized data health dashboard in Foundry", "real-time DQ visibility"]] },
     { name: "Apache Spark · PySpark", cat: "Data Engineering", r: [["CVS", "TB-scale validation framework on Dataproc that hashes and compares every row and column", "reused across teams"], ["CVS", "Tuned Spark partitioning", "40% faster runtime"], ["Apex", "Refactored PySpark transforms for reconciliation", "better runtime & accuracy"]] },
     { name: "Apache Iceberg", cat: "Data Engineering", r: [["CVS", "Foundry PySpark pipelines → Iceberg incremental loads", "50% less compute"]] },
     { name: "BigQuery", cat: "Data Engineering", r: [["CVS", "Core of the GCP platform I stood up for the Azure → GCP migration", "120+ tables · 99%"], ["Wayfair", "ELT pipeline powering the company Data Catalog", "company-wide catalog"]] },
     { name: "Snowflake", cat: "Data Engineering", r: [["Optum", "Python + Airflow framework migrating 100+ MS SQL tables to Snowflake", "−80% ETL time"], ["Optum", "Patient EHR pipeline landing in Snowflake", "+50% data freshness"], ["CVS", "One of four platforms under my data quality & drift framework", "~60 engineers"]] },
-    { name: "Airflow · Composer", cat: "Data Engineering", r: [["CVS", "Composer orchestration on the GCP platform I built", "TB-scale migration"], ["Wayfair", "Cloud Composer ELT for the Data Catalog", "company-wide catalog"], ["Optum", "Airflow ingestion framework for 100+ tables", "20 h/week saved"]] },
+    { name: "Airflow · Composer", cat: "Data Engineering", r: [["CVS", "Composer orchestration on the GCP platform I built, plus Airflow-run Kubeflow training pipelines", "TB-scale migration"], ["Wayfair", "Cloud Composer ELT for the Data Catalog", "company-wide catalog"], ["Optum", "Airflow ingestion framework for 100+ tables", "20 h/week saved"]] },
     { name: "Pub/Sub · event-driven", cat: "Data Engineering", r: [["CVS", "Ingests partner files (PDF, CSV, Excel) from SFTP and flags under/overpayments with AI suggestions", "protects a high-dollar revenue stream"]] },
     { name: "Data quality", cat: "Data Engineering", r: [["CVS", "Cross-platform DQ & drift framework with a React UI, embedded in executive finance reporting", "standard for ~60 engineers"], ["Apex", "Foundry data health dashboard", "real-time visibility"]] },
     { name: "Data migration · validation", cat: "Data Engineering", r: [["CVS", "Azure → GCP, several tables with billions of rows, validated row by row on Dataproc", "120+ tables · 99%"], ["Optum", "MS SQL → Snowflake", "100+ tables · −80% ETL"]] },
@@ -230,7 +241,9 @@ window.SITE = {
     { name: "TypeScript · React", cat: "Languages & Frameworks", r: [["CVS", "UI for the data quality framework", "used by ~60 engineers"]] },
     { name: "Angular · .NET Core · C#", cat: "Languages & Frameworks", r: [["Optum", "Full-stack app mapping payments to claims with multi-level approvals", "full stack"]] },
     { name: "REST APIs", cat: "Languages & Frameworks", r: [["Optum", "API ingestion feeding near real-time updates to downstream ML models", "near real-time"]] },
-    { name: "Looker", cat: "BI", r: [["Wayfair", "Dashboards tracking 10+ catalog KPIs", "100K+ tables removed"]] }
+    { name: "Accrual & variance analysis", cat: "Finance & BI", r: [["CVS", "AI accrual tracker across 15 payers and 20 lines of business that explains unusual variances", "~1 day → minutes each week"]] },
+    { name: "Reconciliation", cat: "Finance & BI", r: [["CVS", "Event-driven matching of partner files against internal data, flagging under/overpayments", "protects a high-dollar revenue stream"], ["Apex", "PySpark reconciliation datasets in Foundry", "better cross-dataset accuracy"]] },
+    { name: "Looker", cat: "Finance & BI", r: [["Wayfair", "Dashboards tracking 10+ catalog KPIs", "100K+ tables removed"]] }
   ],
 
   // The narrator bubble: one line per section, in my voice.
@@ -248,30 +261,45 @@ window.SITE = {
 
   // Case studies from my work. Confidential, so no code, data or links: problem → build → result.
   cases: [
+    { title: "AI accrual tracker", tag: "Finance AI", metric: "Minutes", metricLabel: "not ~1 day, for weekly accrual prep",
+      problem: "Finance spent most of every Monday compiling weekly accruals for balance sheet and P&L booking, and chasing unexplained swings.",
+      build: "A tracker covering tens of millions in weekly accruals across 15 payers and 20 lines of business, with an AI layer that flags unusual movements and explains each variance.",
+      result: "Monday-morning prep cut from about a day to minutes; used every week by Finance and Accounting.",
+      stack: ["Python", "SQL", "LLM", "Variance analysis"] },
     { title: "Multi-agent text-to-SQL", tag: "AI system", metric: "−70%", metricLabel: "investigation time",
       problem: "Leaders waited on analysts for every 'why did this number move?' question.",
-      build: "A multi-agent system on Google ADK + GCP: tool-calling agents generate, run and explain SQL, another runs root-cause analysis, and the output is tailored to the audience (exec brief vs analyst detail).",
+      build: "A multi-agent system on Google ADK + GCP: tool-calling agents generate, run and explain SQL, another runs root-cause analysis, and the output is tailored to the audience.",
       result: "Used by ~50 people including VPs and SVPs; investigation cycles 70% shorter.",
       stack: ["Google ADK", "Gemini", "BigQuery", "Text-to-SQL"] },
+    { title: "Grounded contract intelligence", tag: "AI system", metric: "98%", metricLabel: "extraction accuracy",
+      problem: "Manual reading of contract terms caused reimbursement errors.",
+      build: "A RAG application on Vertex AI (chunking, embeddings, retrieval, structured extraction) with citations on every answer and LLM evals for accuracy and groundedness.",
+      result: "98% accuracy; manual reimbursement errors eliminated.",
+      stack: ["Vertex AI", "RAG", "Embeddings", "LLM evals"] },
+    { title: "Prescription demand forecasting", tag: "Finance AI", metric: "", metricLabel: "",
+      problem: "Finance needed to anticipate seasonal swings in prescription volume by category (cough, cold, flu and more).",
+      build: "Category-level time-series forecasts using SARIMA, Prophet and Holt-Winters exponential smoothing to capture trend and seasonality, backtested against prior seasons.",
+      result: "A category-level demand outlook Finance uses for seasonal planning.",
+      stack: ["SARIMA", "Prophet", "Holt-Winters", "Python"] },
     { title: "Self-healing pipeline agent", tag: "AI system", metric: "−70%", metricLabel: "after-hours on-call calls",
       problem: "Pipeline and data quality failures meant night-time pages and slow manual debugging.",
       build: "An AI production-support agent on Palantir AIP that triages failures, diagnoses root causes and auto-reruns safe fixes behind guardrails.",
       result: "Pipeline debug time down 50%, after-hours on-call calls down 70%.",
       stack: ["Palantir AIP", "Foundry", "PySpark"] },
-    { title: "Grounded contract parser", tag: "AI system", metric: "98%", metricLabel: "extraction accuracy",
-      problem: "Manual reading of contract terms caused reimbursement errors.",
-      build: "A RAG pipeline (chunking, embeddings, retrieval, structured extraction) with citations on every answer, plus LLM evals for accuracy and groundedness against labeled test sets.",
-      result: "98% accuracy; manual reimbursement errors eliminated.",
-      stack: ["RAG", "Embeddings", "Vector search", "LLM evals"] },
+    { title: "MLOps / LLMOps platform", tag: "MLOps", metric: "", metricLabel: "",
+      problem: "Models and prompts were changing faster than anyone could safely test, deploy and watch them.",
+      build: "Versioning in Vertex AI Model Registry and MLflow, CI/CD with automated evaluation gates, serving on Vertex AI endpoints, GKE and Cloud Run, and Kubeflow pipelines for training.",
+      result: "Regressions caught before release; drift, latency, token cost and groundedness monitored with alerting.",
+      stack: ["Vertex AI", "Kubeflow", "MLflow", "Cloud Run"] },
     { title: "Azure → GCP migration", tag: "Platform", metric: "120+", metricLabel: "tables at 99% accuracy",
       problem: "The team's application needed to move clouds without losing trust in the data.",
-      build: "Led the migration, stood up the GCP platform from scratch (Composer, Pub/Sub, GKE, GCS, BigQuery) and proved it with a Spark validation framework on Dataproc that compares every row and column.",
+      build: "Led the migration, stood up the GCP platform from scratch and proved it with a Spark validation framework on Dataproc that compares every row and column.",
       result: "120+ tables, several with billions of rows, at 99% source-to-target accuracy.",
-      stack: ["GCP", "BigQuery", "Dataproc", "Composer", "Pub/Sub", "GKE"] },
+      stack: ["GCP", "BigQuery", "Dataproc", "Composer", "GKE"] },
     { title: "Data quality & drift framework", tag: "Platform", metric: "~60", metricLabel: "engineers on one standard",
       problem: "Every team checked data quality differently, across four platforms.",
       build: "A cross-platform quality and drift framework over Snowflake, BigQuery, Foundry and Cloud SQL, with a React UI.",
-      result: "The standard across 6–7 teams (~60 engineers), and embedded in executive finance reporting to catch issues before publication.",
+      result: "The standard across 6–7 teams (~60 engineers), embedded in executive finance reporting.",
       stack: ["Snowflake", "BigQuery", "Foundry", "React"] },
     { title: "Lakehouse cost cuts", tag: "Cost & speed", metric: "$130K", metricLabel: "saved per year",
       problem: "Storage and Spark compute costs kept growing.",

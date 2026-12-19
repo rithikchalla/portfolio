@@ -24,50 +24,15 @@
     S.resumeUrl ? `<a class="btn dark" href="${esc(S.resumeUrl)}" target="_blank" rel="noopener">${ICON.doc}résumé</a>` : ''
   ].join('');
 
-  /* ---------- cursor ---------- */
-  const cur = $('#cursor');
-  if (fine) {
-    let x = 0, y = 0, tx = 0, ty = 0;
-    addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
-    (function loop() {
-      const dx = tx - x; x += dx * .25; y += (ty - y) * .25;
-      cur.style.transform = `translate(${x}px,${y}px)`;
-      cur.firstElementChild.style.setProperty('--rot', clamp(dx, -25, 25) + 'deg');
-      requestAnimationFrame(loop);
-    })();
-    document.addEventListener('mouseover', (e) => {
-      const drag = e.target.closest('.onode,.stage3d:not(#skills3d)'), commit = e.target.closest('.commit');
-      const hot = e.target.closest('a,button,.row');
-      cur.classList.toggle('big', !!(drag || commit));
-      cur.firstElementChild.textContent = drag ? 'DRAG' : commit ? (commit.classList.contains('open') ? 'LESS' : 'MORE') : '';
-      cur.firstElementChild.style.background = hot ? 'var(--tomato)' : '';
-    });
-  }
+  /* ---------- nav + section reveal ---------- */
+  const top = $('#top');
+  const onTop = () => top.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onTop, { passive: true }); onTop();
+  $$('section:not(#dive) > .eyebrow, section:not(#dive) > h2, section:not(#dive) > .sub, .cert-grid > div').forEach((el) => {
+    el.classList.add('reveal'); onView(el, () => el.classList.add('in'), .2);
+  });
 
   /* ---------- hero ---------- */
-  const letters = [];
-  $$('#name .nm').forEach((row, ri) => {
-    [...row.dataset.t].forEach((ch, i) => {
-      const s = document.createElement('span');
-      s.className = 'ch'; s.textContent = ch; row.appendChild(s); letters.push(s);
-      if (!reduce) s.animate(
-        [{ transform: 'translateY(-130%) rotate(-25deg)', opacity: 0 }, { transform: 'translateY(8%) rotate(4deg)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }],
-        { duration: 700, delay: 150 + i * 70 + ri * 300, easing: 'cubic-bezier(.3,1.3,.4,1)', fill: 'backwards' });
-    });
-  });
-  const heroL = $('.hero-l');
-  if (!reduce && fine) {
-    let mx = -999, my = -999, raf = 0;
-    const apply = () => {
-      raf = 0;
-      for (const l of letters) {
-        const r = l.getBoundingClientRect(), dx = r.left + r.width / 2 - mx, dy = r.top + r.height / 2 - my, d = Math.hypot(dx, dy) || 1, R = 170;
-        l.style.transform = d < R ? `translate(${dx / d * (R - d) / R * 60}px,${dy / d * (R - d) / R * 44}px) rotate(${dx / d * (R - d) / R * 26}deg)` : '';
-      }
-    };
-    heroL.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(apply); });
-    heroL.addEventListener('mouseleave', () => { mx = my = -999; apply(); });
-  }
   $('#hero-ctas').innerHTML = contactBtns(true);
   const typed = $('#typed');
   if (reduce) typed.textContent = S.roles[0];
@@ -81,7 +46,7 @@
     })();
   }
   // stat tiles with count-up
-  $('#stats').innerHTML = S.stats.map((s, i) => `<div class="stat" style="--r:${[-1.2, .8, -.5, 1.1][i % 4]}deg"><b data-n="${s.n}" data-p="${esc(s.prefix || '')}" data-s="${esc(s.suffix || '')}">${esc((s.prefix || '') + s.n + (s.suffix || ''))}</b><span>${esc(s.label)}</span></div>`).join('');
+  $('#stats').innerHTML = S.stats.map((s, i) => `<div class="stat"><b data-n="${s.n}" data-p="${esc(s.prefix || '')}" data-s="${esc(s.suffix || '')}">${esc((s.prefix || '') + s.n + (s.suffix || ''))}</b><span>${esc(s.label)}</span></div>`).join('');
   onView($('#stats'), () => $$('#stats b').forEach((b) => {
     if (reduce) return;
     const n = +b.dataset.n, t0 = performance.now();
@@ -93,7 +58,7 @@
   }), .4);
 
   $$('[data-mq]').forEach((el) => {
-    const html = ['Palantir Foundry', 'Palantir AIP', 'Google ADK', 'Multi-agent systems', 'RAG', 'Text-to-SQL', 'BigQuery', 'LLM evals', 'Guardrails', 'Apache Spark', 'Apache Iceberg', 'Dataproc', 'Snowflake', 'Airflow', 'GCP']
+    const html = ['Palantir Foundry', 'Palantir AIP', 'Vertex AI', 'Google ADK', 'Multi-agent systems', 'RAG', 'Text-to-SQL', 'MLOps / LLMOps', 'Kubeflow', 'MLflow', 'Time-series forecasting', 'BigQuery', 'Apache Spark', 'Apache Iceberg', 'Dataproc', 'Snowflake', 'Airflow', 'GCP']
       .map((w) => `<span>${esc(w)}</span>`).join('');
     el.innerHTML = html + html;
   });
@@ -193,11 +158,11 @@
   }), { threshold: .3 }).observe($('#agents'));
 
   /* ---------- case studies + public repos ---------- */
-  const HC = { 'AI system': 'var(--lime)', 'Platform': '#a9c4ff', 'Cost & speed': 'var(--pink)' };
+  const HC = { 'Finance AI': '#5eead4', 'AI system': 'var(--accent)', 'MLOps': 'var(--amber)', 'Platform': 'var(--sky)', 'Cost & speed': 'var(--violet)' };
   $('#cases').innerHTML = S.cases.map((c, i) => `
     <article class="case" style="--r:${[-1.2, .9, -.5, 1.3, -1, .6][i % 6]}deg;--hc:${HC[c.tag] || 'var(--lime)'}">
       <header><span>CASE ${String(i + 1).padStart(2, '0')}</span><em>${esc(c.tag)}</em></header>
-      <div class="big"><b>${esc(c.metric)}</b><span>${esc(c.metricLabel)}</span></div>
+      ${c.metric ? `<div class="big"><b>${esc(c.metric)}</b><span>${esc(c.metricLabel)}</span></div>` : ""}
       <h3>${esc(c.title)}</h3>
       <dl><div><dt>problem</dt><dd>${esc(c.problem)}</dd></div><div><dt>built</dt><dd>${esc(c.build)}</dd></div><div><dt>result</dt><dd>${hl(c.result)}</dd></div></dl>
       <footer>${c.stack.map((x) => `<span>${esc(x)}</span>`).join('')}</footer>
@@ -292,7 +257,7 @@
   onView($('#cert'), () => { if (!reduce) setTimeout(() => { coin.classList.add('flip'); setTimeout(() => coin.classList.remove('flip'), 2200); }, 500); }, .5);
 
   /* ---------- skills with receipts (3D constellation lives in scenes.js) ---------- */
-  const CATC = { 'AI & LLM': 'var(--tomato)', 'Data Engineering': 'var(--lime)', 'Cloud & DevOps': '#7fd3ff', 'Languages & Frameworks': 'var(--pink)', 'BI': '#c9b8ff' };
+  const CATC = { 'AI & ML': 'var(--accent)', 'MLOps & LLMOps': 'var(--amber)', 'Data Engineering': 'var(--sky)', 'Cloud & DevOps': 'var(--violet)', 'Languages & Frameworks': 'var(--rose)', 'Finance & BI': '#5eead4' };
   const rcpt = $('#rcpt'), catsEl = $('#skill-cats');
   catsEl.innerHTML = S.categories.map((c) => `<div><h5><i style="background:${CATC[c]}"></i>${esc(c)}</h5><div class="chips">${
     S.skills.map((sk, i) => sk.cat === c ? `<button type="button" data-i="${i}" class="${sk.r.length ? '' : 'tk'}">${esc(sk.name)}</button>` : '').join('')}</div></div>`).join('');
@@ -337,56 +302,9 @@
   }, 5200);
   $('#sk-auto').addEventListener('click', (e) => { autoOn = !autoOn; e.currentTarget.textContent = autoOn ? '⏸ auto' : '▶ auto'; });
 
-  /* ---------- narrator: one line per section, in my voice ---------- */
-  const narr = $('#narrator'), narrText = $('#narr-text');
-  let narrKey = '', narrRun = 0, narrClosed = false;
-  async function say(key) {
-    if (narrClosed || key === narrKey || !S.narrator[key]) return;
-    narrKey = key; const id = ++narrRun, line = S.narrator[key];
-    narr.classList.add('on'); narrText.textContent = '';
-    if (reduce) { narrText.textContent = line; return; }
-    for (let k = 1; k <= line.length; k++) { if (id !== narrRun) return; narrText.textContent = line.slice(0, k); await wait(16); }
-    // on phones, get out of the way after a few seconds
-    if (matchMedia('(max-width: 900px)').matches) setTimeout(() => { if (id === narrRun) narr.classList.remove('on'); }, 4500);
-  }
-  const secIds = ['hero', 'dive', 'experience', 'agents', 'work', 'ontology', 'cert', 'skills', 'contact'];
-  const narrIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) say(e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
-  secIds.forEach((id) => { const el = document.getElementById(id); if (el) narrIO.observe(el); });
-  setTimeout(() => say('hero'), 2200);
-  $('#narr-x').addEventListener('click', () => { narrClosed = true; narr.classList.add('gone'); });
-  // on phones, the dive has its own panel at the bottom: tuck the narrator away there
-  addEventListener('scroll', () => { const r = dive.getBoundingClientRect(); narr.classList.toggle('hide-m', r.top < innerHeight * .5 && r.bottom > innerHeight * .5); }, { passive: true });
-
   /* ---------- contact ---------- */
   $('#open-to').innerHTML = `Interested in <b>${esc(S.openTo)}</b> roles · ${esc(S.location)}`;
   $('#contact-ctas').innerHTML = contactBtns(false);
-
-  /* ---------- confetti made of data ---------- */
-  const fx = $('#fx'), ctx = fx.getContext('2d');
-  let parts = [], running = false;
-  const fit = () => { const d = devicePixelRatio || 1; fx.width = innerWidth * d; fx.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-  fit(); addEventListener('resize', fit);
-  const TOK = ['NULL', '{ }', 'JOIN', '✔', 'SELECT', 'spark', 'ICEBERG', 'agent()', 'RAG', 'AIP'], COL = ['#c8ff2e', '#ff4a1c', '#3a46ff', '#ffb8d4', '#14110f'];
-  function burst(ox, oy) {
-    if (reduce) return;
-    for (let i = 0; i < 60; i++) {
-      const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 7 + Math.random() * 11;
-      parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - .5) * .3, t: TOK[(Math.random() * TOK.length) | 0], c: COL[(Math.random() * COL.length) | 0], s: 14 + Math.random() * 12, life: 0 });
-    }
-    if (!running) { running = true; requestAnimationFrame(step); }
-  }
-  function step() {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    parts = parts.filter((p) => p.y < innerHeight + 60 && ++p.life < 240);
-    for (const p of parts) {
-      p.vy += .32; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.font = `800 ${p.s}px "IBM Plex Mono",monospace`; ctx.lineWidth = 4; ctx.strokeStyle = '#14110f'; ctx.strokeText(p.t, 0, 0);
-      ctx.fillStyle = p.c === '#14110f' ? '#f3ecdc' : p.c; ctx.fillText(p.t, 0, 0); ctx.restore();
-    }
-    if (parts.length) requestAnimationFrame(step); else running = false;
-  }
-  $('#fire').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top); });
 
   $('#year').textContent = new Date().getFullYear();
 })();

@@ -4,25 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rithik Reddy Challa · Data & AI Engineer</title>
-<meta name="description" content="Rithik Reddy Challa: Data & AI Engineer at CVS Health. 5+ years shipping production LLM applications on TB-scale data platforms. Palantir Foundry & AIP, GCP, Spark, Iceberg. Google Cloud Certified Professional Data Engineer.">
+<meta name="description" content="Rithik Reddy Challa: Data & AI Engineer at CVS Health. 5+ years building production AI, forecasting and MLOps/LLMOps on TB-scale data platforms. Palantir Foundry & AIP, GCP & Vertex AI, Spark, Iceberg. Google Cloud Certified Professional Data Engineer.">
 <meta property="og:title" content="Rithik Reddy Challa · Data & AI Engineer">
-<meta property="og:description" content="TB-scale data platforms and the production AI agents that run on them. Google Cloud Certified Professional Data Engineer.">
+<meta property="og:description" content="Production AI, forecasting and MLOps/LLMOps on TB-scale data platforms. Google Cloud Certified Professional Data Engineer.">
+<meta name="theme-color" content="#0b1120">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="cursor" id="cursor"><span></span></div>
-<aside class="narrator" id="narrator" aria-live="polite"><b>RC</b><p><span id="narr-text"></span><i class="caret">▌</i></p><button type="button" id="narr-x" aria-label="Hide narrator">×</button></aside>
-<canvas id="fx" aria-hidden="true"></canvas>
-
-<header class="top">
-  <a href="#hero" class="mark">RC<i>_</i></a>
+<header class="top" id="top">
+  <a href="#hero" class="mark"><span class="mono">RC</span> Rithik Reddy Challa</a>
   <nav>
-    <a href="#dive">impact</a><a href="#experience">experience</a><a href="#agents">ai agents</a><a href="#work">case studies</a><a href="#skills">skills</a>
-    <a href="#contact" class="pill">contact</a>
+    <a href="#dive">Impact</a><a href="#experience">Experience</a><a href="#agents">AI systems</a><a href="#work">Case studies</a><a href="#skills">Skills</a>
+    <a href="#contact" class="pill">Get in touch</a>
   </nav>
 </header>
 
@@ -30,32 +27,33 @@
 <!-- HERO -->
 <section id="hero" class="hero">
   <div class="hero-l">
-    <a class="kicker cert-chip" href="#cert"><span class="seal">✓</span> Google Cloud Certified · Professional Data Engineer</a>
-    <h1 id="name" aria-label="Rithik Reddy Challa"><span class="nm" data-t="RITHIK"></span><span class="nm outline" data-t="CHALLA"></span></h1>
-    <p class="role-line"><b>Data &amp; AI Engineer</b> <span>@ CVS Health</span> <span>· 5+ yrs</span> <span>· Boston, MA</span></p>
-    <p class="typed-line">I ship <span id="typed"></span><span class="caret">▌</span></p>
-    <p class="tag">I ship <mark>production LLM applications</mark> on top of <mark>TB-scale data platforms</mark>: multi-agent systems, RAG and text-to-SQL, backed by evals and guardrails, built with the business from problem framing to production.</p>
+    <a class="cert-chip" href="#cert"><span class="seal">✓</span> Google Cloud Certified · Professional Data Engineer</a>
+    <h1 id="name">Rithik Reddy Challa</h1>
+    <p class="role-line"><b>Data &amp; AI Engineer</b> at CVS Health <span class="dot">·</span> 5+ years <span class="dot">·</span> Boston, MA</p>
+    <p class="tag">I build <strong>production AI, forecasting and analytics</strong> on top of <strong>TB-scale data platforms</strong>: multi-agent systems, RAG and text-to-SQL for executives, AI-enabled finance workflows, and the MLOps/LLMOps that keeps them reliable.</p>
+    <p class="typed-line"><span class="mono">now building</span> <span id="typed"></span><span class="caret"></span></p>
     <div class="ctas" id="hero-ctas"></div>
   </div>
   <div class="hero-r">
     <div class="stage3d" id="hero3d">
-      <div class="shape-tag"><span>shape:</span> <b id="shape-name">WAREHOUSE</b><small id="shape-line"></small></div>
+      <div class="shape-tag"><span>shape</span> <b id="shape-name">WAREHOUSE</b><small id="shape-line"></small></div>
       <div class="shape-dots" id="shape-dots"></div>
-      <p class="drag-hint">drag to spin · click to reshape</p>
+      <p class="drag-hint">drag to rotate · click to reshape</p>
     </div>
   </div>
   <div class="stats" id="stats"></div>
 </section>
 
-<div class="band tomato" aria-hidden="true"><div class="mq" data-mq></div></div>
+<div class="band" aria-hidden="true"><div class="mq" data-mq></div></div>
 
-<!-- BELOW THE WATERLINE -->
+<!-- IMPACT / ICEBERG -->
 <section id="dive" class="dive">
   <div class="dive-sticky">
     <canvas id="ice3d"></canvas>
     <div class="dive-ui">
-      <h2><span>01</span> What's under my title</h2>
-      <p class="sub">My job title is the tip of the iceberg. Scroll and dive with me.</p>
+      <p class="eyebrow"><span>01</span> Impact</p>
+      <h2>What's under my title</h2>
+      <p class="sub">A job title is the tip of the iceberg. Scroll to see the work underneath.</p>
     </div>
     <div class="dive-flash" id="dive-flash"></div>
     <div class="panel dive-panel" id="dive-panel">
@@ -69,20 +67,22 @@
 
 <!-- EXPERIENCE -->
 <section id="experience" class="experience">
-  <h2><span>02</span> Where I've shipped it</h2>
-  <p class="sub"><code>git log --career</code>: every commit is a role I've held, newest first. Click one to open it.</p>
+  <p class="eyebrow"><span>02</span> Experience</p>
+  <h2>Where I've shipped it</h2>
+  <p class="sub">Every role, newest first. Select one to see the details.</p>
   <div class="log" id="log"></div>
 </section>
 
-<!-- AI AGENTS -->
+<!-- AI SYSTEMS -->
 <section id="agents" class="agents">
-  <h2><span>03</span> How my agents think</h2>
-  <p class="sub">A walkthrough of three kinds of production AI system I've built, illustrated with sample data (the real ones are confidential). Pick one and watch each tool call light up in 3D.</p>
+  <p class="eyebrow"><span>03</span> AI systems</p>
+  <h2>How my agents work</h2>
+  <p class="sub">Walkthroughs of three kinds of production AI system I've built, shown with sample data (the real ones are confidential). Each tool call lights up in the 3D view.</p>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="agent-grid">
     <div class="stage3d dark" id="agent3d"><div class="stack-tag" id="stack-tag"></div></div>
     <div class="win term">
-      <div class="win-bar"><i></i><i></i><i></i><span id="term-title">agent.run()</span><button id="replay" class="mini" type="button">↺ replay</button></div>
+      <div class="win-bar"><i></i><i></i><i></i><span id="term-title">agent.run()</span><button id="replay" class="mini" type="button">↺ Replay</button></div>
       <div class="trace" id="trace" aria-live="polite"></div>
     </div>
   </div>
@@ -90,16 +90,18 @@
 
 <!-- CASE STUDIES -->
 <section id="work" class="work">
-  <h2><span>04</span> Things I've shipped</h2>
-  <p class="sub">Six systems I built at work: the problem, what I built and the result. The code and data are confidential, so I describe them here instead of linking.</p>
+  <p class="eyebrow"><span>04</span> Case studies</p>
+  <h2>Things I've shipped</h2>
+  <p class="sub">Selected systems from my work: the problem, what I built and the result. Code and data are confidential, so these describe the work rather than link to it.</p>
   <div class="grid" id="cases"></div>
   <div class="repos" id="repos"></div>
 </section>
 
 <!-- ONTOLOGY -->
 <section id="ontology" class="ontology">
-  <h2><span>05</span> I model the business, not just tables</h2>
-  <p class="sub">On Palantir Foundry I turn datasets into an ontology of objects, links and actions that people and AI agents can work with. Here's a sample supply-chain model: drag the objects around and click one to inspect it.</p>
+  <p class="eyebrow"><span>05</span> Data modeling</p>
+  <h2>I model the business, not just tables</h2>
+  <p class="sub">On Palantir Foundry I turn datasets into an ontology of objects, links and actions that people and AI agents can work with. A sample supply-chain model: drag the objects and select one to inspect it.</p>
   <div class="onto-grid">
     <div class="onto-board" id="onto-board"><svg id="onto-svg"></svg></div>
     <div class="win onto-card" id="onto-card"></div>
@@ -113,14 +115,15 @@
       <div class="coin" id="coin" tabindex="0" role="button" aria-label="Flip certification badge">
         <div class="face front">
           <div class="ring"></div>
-          <div class="core"><small>Professional</small><b>DATA<br>ENGINEER</b><em id="cert-date">✓ certified</em></div>
+          <div class="core"><small>Professional</small><b>Data<br>Engineer</b><em id="cert-date">✓ certified</em></div>
         </div>
         <div class="face back"><h4>What it covers</h4><ol id="cert-domains"></ol></div>
       </div>
     </div>
     <div>
-      <h2><span>06</span> Google checked my work</h2>
-      <p class="sub">I'm a Google Cloud Certified Professional Data Engineer (January 2025). It's the exam for designing, building, securing and running data systems on GCP end to end, the same stack I migrated 120+ tables onto. Click the badge to flip it.</p>
+      <p class="eyebrow"><span>06</span> Certification</p>
+      <h2>Google Cloud Certified Professional Data Engineer</h2>
+      <p class="sub">Earned January 2025. The exam covers designing, building, securing and operating data systems on GCP end to end, the same stack I migrated 120+ tables onto. Select the badge to flip it.</p>
       <div class="ctas" id="cert-ctas"></div>
     </div>
   </div>
@@ -128,12 +131,13 @@
 
 <!-- SKILLS -->
 <section id="skills" class="skills">
-  <h2><span>07</span> My skills, with receipts</h2>
-  <p class="sub">Every skill is wired to where I used it. Click one, in 3D or in the list, and I'll pull up the receipts.</p>
+  <p class="eyebrow"><span>07</span> Skills</p>
+  <h2>Skills, with receipts</h2>
+  <p class="sub">Every skill is linked to where I used it. Select one in the 3D view or the list to see the evidence.</p>
   <div class="skill-grid">
-    <div class="stage3d" id="skills3d"><p class="drag-hint">drag to spin · click a skill</p></div>
+    <div class="stage3d" id="skills3d"><p class="drag-hint">drag to rotate · select a skill</p></div>
     <div class="win term receipts">
-      <div class="win-bar"><i></i><i></i><i></i><span>rithik.receipts</span><button id="sk-auto" class="mini" type="button">⏸ auto</button></div>
+      <div class="win-bar"><i></i><i></i><i></i><span>rithik.receipts</span><button id="sk-auto" class="mini" type="button">⏸ Auto</button></div>
       <div class="rcpt" id="rcpt" aria-live="polite"></div>
     </div>
   </div>
@@ -142,13 +146,13 @@
 
 <!-- CONTACT -->
 <section id="contact" class="contact">
-  <p class="kicker big">// last row</p>
-  <h2 class="giant">LET'S BUILD<br>SOMETHING <span class="outline">REAL</span></h2>
+  <p class="eyebrow center"><span>08</span> Contact</p>
+  <h2 class="giant">Let's build something <span class="accent">real</span>.</h2>
   <p class="open-to" id="open-to"></p>
   <div class="ctas c" id="contact-ctas"></div>
-  <p class="foot">© <span id="year"></span> Rithik Reddy Challa · built with HTML, CSS, canvas and three.js · <button id="fire" type="button" class="linkish">✱ confetti</button></p>
 </section>
 </main>
+<footer class="foot">© <span id="year"></span> Rithik Reddy Challa · Built with HTML, CSS and three.js</footer>
 <script src="assets/data.js"></script>
 <script src="assets/main.js"></script>
 <script type="module" src="assets/scenes.js"></script>
